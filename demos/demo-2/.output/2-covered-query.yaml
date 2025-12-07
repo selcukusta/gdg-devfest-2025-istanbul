@@ -1,0 +1,180 @@
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'prompt_market.prompts',
+    parsedQuery: {
+      '$and': [
+        { act: { '$eq': 'Film Critic' } },
+        { model: { '$eq': 'gemini-1.5-pro' } }
+      ]
+    },
+    indexFilterSet: false,
+    queryHash: 'F2B225A0',
+    planCacheShapeHash: 'F2B225A0',
+    planCacheKey: 'FC8105A5',
+    optimizationTimeMillis: 52,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'PROJECTION_COVERED',
+      transformBy: { _id: 0, act: 1, model: 1, prompt_text: 1 },
+      inputStage: {
+        stage: 'IXSCAN',
+        keyPattern: { act: 1, model: 1, likes: -1, prompt_text: 1 },
+        indexName: 'act_1_model_1_likes_-1_prompt_text_1',
+        isMultiKey: false,
+        multiKeyPaths: { act: [], model: [], likes: [], prompt_text: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          act: [ '["Film Critic", "Film Critic"]' ],
+          model: [ '["gemini-1.5-pro", "gemini-1.5-pro"]' ],
+          likes: [ '[MaxKey, MinKey]' ],
+          prompt_text: [ '[MinKey, MaxKey]' ]
+        }
+      }
+    },
+    rejectedPlans: [
+      {
+        isCached: false,
+        stage: 'PROJECTION_SIMPLE',
+        transformBy: { _id: 0, act: 1, model: 1, prompt_text: 1 },
+        inputStage: {
+          stage: 'FETCH',
+          inputStage: {
+            stage: 'IXSCAN',
+            keyPattern: { act: 1, model: 1, likes: -1 },
+            indexName: 'act_1_model_1_likes_-1',
+            isMultiKey: false,
+            multiKeyPaths: { act: [], model: [], likes: [] },
+            isUnique: false,
+            isSparse: false,
+            isPartial: false,
+            indexVersion: 2,
+            direction: 'forward',
+            indexBounds: {
+              act: [ '["Film Critic", "Film Critic"]' ],
+              model: [ '["gemini-1.5-pro", "gemini-1.5-pro"]' ],
+              likes: [ '[MaxKey, MinKey]' ]
+            }
+          }
+        }
+      },
+      {
+        isCached: false,
+        stage: 'PROJECTION_SIMPLE',
+        transformBy: { _id: 0, act: 1, model: 1, prompt_text: 1 },
+        inputStage: {
+          stage: 'SORT',
+          sortPattern: { likes: -1 },
+          memLimit: 104857600,
+          type: 'simple',
+          inputStage: {
+            stage: 'FETCH',
+            inputStage: {
+              stage: 'IXSCAN',
+              keyPattern: { act: 1, model: 1 },
+              indexName: 'act_1_model_1',
+              isMultiKey: false,
+              multiKeyPaths: { act: [], model: [] },
+              isUnique: false,
+              isSparse: false,
+              isPartial: false,
+              indexVersion: 2,
+              direction: 'forward',
+              indexBounds: {
+                act: [ '["Film Critic", "Film Critic"]' ],
+                model: [ '["gemini-1.5-pro", "gemini-1.5-pro"]' ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 9148,
+    executionTimeMillis: 81,
+    totalKeysExamined: 9148,
+    totalDocsExamined: 0,
+    executionStages: {
+      isCached: false,
+      stage: 'PROJECTION_COVERED',
+      nReturned: 9148,
+      executionTimeMillisEstimate: 22,
+      works: 9149,
+      advanced: 9148,
+      needTime: 0,
+      needYield: 0,
+      saveState: 5,
+      restoreState: 5,
+      isEOF: 1,
+      transformBy: { _id: 0, act: 1, model: 1, prompt_text: 1 },
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 9148,
+        executionTimeMillisEstimate: 22,
+        works: 9149,
+        advanced: 9148,
+        needTime: 0,
+        needYield: 0,
+        saveState: 5,
+        restoreState: 5,
+        isEOF: 1,
+        keyPattern: { act: 1, model: 1, likes: -1, prompt_text: 1 },
+        indexName: 'act_1_model_1_likes_-1_prompt_text_1',
+        isMultiKey: false,
+        multiKeyPaths: { act: [], model: [], likes: [], prompt_text: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          act: [ '["Film Critic", "Film Critic"]' ],
+          model: [ '["gemini-1.5-pro", "gemini-1.5-pro"]' ],
+          likes: [ '[MaxKey, MinKey]' ],
+          prompt_text: [ '[MinKey, MaxKey]' ]
+        },
+        keysExamined: 9148,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0
+      }
+    }
+  },
+  queryShapeHash: '79E408967ACCD8222892B9B31662C73355A423DE57A7A00D4E9B69304584E0EE',
+  command: {
+    find: 'prompts',
+    filter: { act: 'Film Critic', model: 'gemini-1.5-pro' },
+    sort: { likes: -1 },
+    projection: { _id: 0, act: 1, model: 1, prompt_text: 1 },
+    '$db': 'prompt_market'
+  },
+  serverInfo: {
+    host: '56f057c66120',
+    port: 27017,
+    version: '8.2.2',
+    gitVersion: '594f839ceec1f4385be9a690131412d67b249a0a'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
